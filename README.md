@@ -1,6 +1,6 @@
 # Agentic AI Weather Assistant: Technical Case Study
 
-> **Note on Source Code:** Portions of the codebase contain sensitive internal configurations and have been omitted for security purposes. We are actively working on sanitizing and fixing these components for full public release.
+> **Note on Source Code:** Portions of the codebase contain sensitive internal configurations and have been omitted for security purposes.
 
 ## Executive Summary
 
