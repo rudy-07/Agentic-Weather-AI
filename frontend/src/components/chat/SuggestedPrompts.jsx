@@ -2,24 +2,24 @@ import { ArrowUpRight } from 'lucide-react';
 
 export const SUGGESTED_PROMPTS = [
   {
-    id: 'tokyo-weekend',
-    title: 'Weekend in Tokyo',
-    description: 'Should I pack a rain jacket?',
+    id: 'chennai-forecast',
+    title: 'Chennai forecast',
+    description: 'Current weather and 5-day outlook',
   },
   {
-    id: 'sf-morning-run',
-    title: 'Morning run',
-    description: 'Best time before noon in San Francisco?',
+    id: 'mumbai-rain',
+    title: 'Mumbai rain & humidity',
+    description: 'Any heavy rainfall warnings today?',
   },
   {
-    id: 'london-overview',
-    title: 'London overview',
-    description: 'Give me a seven-day summary.',
+    id: 'delhi-hourly',
+    title: 'New Delhi weather',
+    description: 'Hourly progression and temperature outlook',
   },
   {
-    id: 'mumbai-humidity',
-    title: 'Mumbai humidity',
-    description: 'Anything unusual today?',
+    id: 'imd-national',
+    title: 'IMD national bulletin',
+    description: 'Latest severe weather warnings across India',
   },
 ];
 

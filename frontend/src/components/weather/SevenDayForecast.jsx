@@ -1,7 +1,8 @@
 import { Surface } from '../ui';
 import { WeatherIcon } from './WeatherIcon.jsx';
+import { formatTemp } from '../../lib/units.js';
 
-export function SevenDayForecast({ days, isSample = false }) {
+export function SevenDayForecast({ days, isSample = false, unit = 'C' }) {
   if (!days || days.length === 0) return null;
 
   const weekMin = Math.min(...days.map((d) => d.minC));
@@ -13,10 +14,10 @@ export function SevenDayForecast({ days, isSample = false }) {
       as="section"
       padding="md"
       className="weather-section-card"
-      aria-label="Seven-day illustrative forecast"
+      aria-label="Extended daily forecast"
     >
       <div className="weather-section-card__header">
-        <h4 className="weather-section-card__title">Seven-Day Outlook</h4>
+        <h4 className="weather-section-card__title">Multi-Day Outlook</h4>
         <div className="weather-section-card__meta">
           <span className="weather-section-card__subtitle">
             Min / max range
@@ -45,7 +46,9 @@ export function SevenDayForecast({ days, isSample = false }) {
               </span>
 
               <div className="seven-day-row__temps">
-                <span className="seven-day-row__min">{item.minC}°</span>
+                <span className="seven-day-row__min">
+                  {formatTemp(item.minC, unit, false)}
+                </span>
                 <div className="seven-day-row__track" aria-hidden="true">
                   <div
                     className="seven-day-row__bar"
@@ -55,7 +58,9 @@ export function SevenDayForecast({ days, isSample = false }) {
                     }}
                   />
                 </div>
-                <span className="seven-day-row__max">{item.maxC}°</span>
+                <span className="seven-day-row__max">
+                  {formatTemp(item.maxC, unit, false)}
+                </span>
               </div>
             </li>
           );

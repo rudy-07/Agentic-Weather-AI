@@ -1,4 +1,4 @@
-import { CloudSun } from 'lucide-react';
+import { AlertCircle, CloudSun } from 'lucide-react';
 import {
   WeatherCurrentCard,
   HourlyForecastStrip,
@@ -9,19 +9,29 @@ import {
   SampleDataBadge,
 } from '../weather';
 
-export function AssistantMessage({ message }) {
-  const { content, weather, sources, isSample = false } = message;
+export function AssistantMessage({ message, unit = 'C' }) {
+  const { content, weather, sources, isSample = false, isError = false, modelUsed = null } = message;
   const effectiveIsSample = Boolean(isSample || weather?.isSample);
   const effectiveSources =
     sources && sources.length > 0 ? sources : weather?.sources || [];
 
   return (
-    <article className="assistant-message" aria-label="Assistant weather briefing">
+    <article
+      className={`assistant-message ${isError ? 'assistant-message--error' : ''}`.trim()}
+      aria-label={isError ? 'Assistant error message' : 'Assistant weather briefing'}
+    >
       <div className="assistant-message__header">
         <span className="assistant-message__avatar" aria-hidden="true">
-          <CloudSun size={15} strokeWidth={1.85} />
+          {isError ? (
+            <AlertCircle size={15} strokeWidth={1.85} />
+          ) : (
+            <CloudSun size={15} strokeWidth={1.85} />
+          )}
         </span>
         <span className="assistant-message__label">Agentic Weather</span>
+        {modelUsed ? (
+          <span className="assistant-message__model-badge">{modelUsed}</span>
+        ) : null}
       </div>
 
       <div className="assistant-message__body">
@@ -33,18 +43,21 @@ export function AssistantMessage({ message }) {
               <WeatherCurrentCard
                 current={weather.current}
                 isSample={effectiveIsSample}
+                unit={unit}
               />
             ) : null}
             {weather?.hourly ? (
               <HourlyForecastStrip
                 hourly={weather.hourly}
                 isSample={effectiveIsSample}
+                unit={unit}
               />
             ) : null}
             {weather?.sevenDay ? (
               <SevenDayForecast
                 days={weather.sevenDay}
                 isSample={effectiveIsSample}
+                unit={unit}
               />
             ) : null}
             {weather?.alert ? (

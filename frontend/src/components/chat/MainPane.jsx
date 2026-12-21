@@ -13,6 +13,12 @@ export function MainPane({
   onSubmitQuery,
   isSubmitting = false,
   isActiveConversationLoading = false,
+  unit = 'C',
+  modelOptions = [],
+  selectedModel = 'auto',
+  onSelectModel,
+  localModelName = '',
+  onLocalModelNameChange,
 }) {
   const title = activeConversation
     ? activeConversation.title
@@ -32,6 +38,7 @@ export function MainPane({
             <ChatThread
               messages={activeConversation.messages}
               isLoading={isActiveConversationLoading}
+              unit={unit}
             />
           ) : (
             <WelcomeScreen
@@ -48,6 +55,11 @@ export function MainPane({
         onSubmit={onSubmitQuery}
         onClear={onClearComposer}
         disabled={isSubmitting}
+        modelOptions={modelOptions}
+        selectedModel={selectedModel}
+        onSelectModel={onSelectModel}
+        localModelName={localModelName}
+        onLocalModelNameChange={onLocalModelNameChange}
       />
     </div>
   );

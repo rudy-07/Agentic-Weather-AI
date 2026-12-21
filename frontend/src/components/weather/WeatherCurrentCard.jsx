@@ -1,8 +1,9 @@
 import { Droplets, Thermometer, Umbrella, Wind } from 'lucide-react';
 import { Surface } from '../ui';
 import { WeatherIcon } from './WeatherIcon.jsx';
+import { formatTemp } from '../../lib/units.js';
 
-export function WeatherCurrentCard({ current, isSample = false }) {
+export function WeatherCurrentCard({ current, isSample = false, unit = 'C' }) {
   if (!current) return null;
 
   return (
@@ -10,7 +11,7 @@ export function WeatherCurrentCard({ current, isSample = false }) {
       as="section"
       padding="md"
       className="weather-current-card"
-      aria-label={`Current sample weather profile for ${current.location}`}
+      aria-label={`Current weather for ${current.location}`}
     >
       <div className="weather-current-card__top">
         <div className="weather-current-card__identity">
@@ -29,7 +30,7 @@ export function WeatherCurrentCard({ current, isSample = false }) {
             <WeatherIcon code={current.conditionCode} size={24} />
           </span>
           <span className="weather-current-card__temp">
-            {current.temperatureC}°C
+            {formatTemp(current.temperatureC, unit)}
           </span>
         </div>
       </div>
@@ -40,7 +41,9 @@ export function WeatherCurrentCard({ current, isSample = false }) {
             <Thermometer size={13} strokeWidth={1.75} aria-hidden="true" />
             <span>Feels like</span>
           </dt>
-          <dd className="weather-metric__value">{current.feelsLikeC}°C</dd>
+          <dd className="weather-metric__value">
+            {formatTemp(current.feelsLikeC, unit)}
+          </dd>
         </div>
 
         <div className="weather-metric">

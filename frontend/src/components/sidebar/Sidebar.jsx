@@ -11,6 +11,10 @@ export function Sidebar({
   activeConversationId,
   onNewChat,
   onSelectConversation,
+  unit = 'C',
+  onToggleUnit,
+  backendHealth = null,
+  onClearConversations,
 }) {
   const [settingsOpen, setSettingsOpen] = useState(false);
 
@@ -41,6 +45,11 @@ export function Sidebar({
       <SidebarFooter
         settingsOpen={settingsOpen}
         onToggleSettings={() => setSettingsOpen((prev) => !prev)}
+        unit={unit}
+        onToggleUnit={onToggleUnit}
+        backendHealth={backendHealth}
+        hasConversations={conversations.length > 0}
+        onClearConversations={onClearConversations}
       />
     </aside>
   );

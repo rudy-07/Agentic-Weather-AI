@@ -35,11 +35,31 @@ export async function fetchBackendHealth(options = {}) {
   return response.json();
 }
 
+export async function fetchAvailableModels(options = {}) {
+  const response = await fetch('/api/models', {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+    signal: options.signal,
+  });
+
+  if (!response.ok) {
+    throw new Error(await parseErrorDetail(response));
+  }
+
+  return response.json();
+}
+
 /**
  * Send a weather chat query to POST /api/chat.
- * @param {{ message: string, conversationId?: string | null, signal?: AbortSignal }} params
+ * @param {{ message: string, conversationId?: string | null, model?: string, localModel?: string | null, signal?: AbortSignal }} params
  */
-export async function sendChatQuery({ message, conversationId, signal }) {
+export async function sendChatQuery({
+  message,
+  conversationId,
+  model = 'auto',
+  localModel = null,
+  signal,
+}) {
   let response;
   try {
     response = await fetch('/api/chat', {
@@ -51,6 +71,8 @@ export async function sendChatQuery({ message, conversationId, signal }) {
       body: JSON.stringify({
         message,
         conversation_id: conversationId || null,
+        model: model || 'auto',
+        local_model: model === 'local' && localModel ? localModel : null,
       }),
       signal,
     });

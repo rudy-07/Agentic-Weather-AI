@@ -6,6 +6,7 @@ import { AssistantMessage } from './AssistantMessage.jsx';
 export function ChatThread({
   messages,
   isLoading = false,
+  unit = 'C',
 }) {
   const topRef = useRef(null);
   const endRef = useRef(null);
@@ -43,6 +44,7 @@ export function ChatThread({
             <AssistantMessage
               key={message.id}
               message={message}
+              unit={unit}
             />
           );
         }

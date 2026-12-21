@@ -12,3 +12,8 @@ accelerate
 datasets
 trl
 python-dotenv
+fastapi
+uvicorn[standard]
+pydantic
+httpx
+pytest

@@ -10,6 +10,11 @@ export function Composer({
   onSubmit,
   onClear,
   disabled = false,
+  modelOptions = [],
+  selectedModel = 'auto',
+  onSelectModel,
+  localModelName = '',
+  onLocalModelNameChange,
 }) {
   const textareaRef = useRef(null);
   const trimmed = value.trim();
@@ -77,6 +82,44 @@ export function Composer({
           </div>
 
           <div className="composer__actions">
+            {onSelectModel ? (
+              <div className="composer__model-wrap">
+                <select
+                  aria-label="Select AI model"
+                  className="composer__model-select"
+                  value={selectedModel}
+                  disabled={disabled}
+                  onChange={(e) => onSelectModel(e.target.value)}
+                >
+                  {(modelOptions.length > 0
+                    ? modelOptions
+                    : [
+                        { id: 'auto', label: 'Auto (Gemini 3.5 Flash Lite → OpenRouter)' },
+                        { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash Lite' },
+                        { id: 'openrouter-free', label: 'OpenRouter Best Free' },
+                        { id: 'local', label: 'Local Model' },
+                        { id: 'deterministic', label: 'Deterministic (No AI)' },
+                      ]
+                  ).map((opt) => (
+                    <option key={opt.id} value={opt.id}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+                {selectedModel === 'local' && onLocalModelNameChange ? (
+                  <input
+                    type="text"
+                    aria-label="Local model name"
+                    className="composer__local-input"
+                    placeholder="e.g. llama3.2"
+                    value={localModelName}
+                    disabled={disabled}
+                    onChange={(e) => onLocalModelNameChange(e.target.value)}
+                  />
+                ) : null}
+              </div>
+            ) : null}
+
             {value.length > 0 && !disabled ? (
               <Button
                 variant="ghost"

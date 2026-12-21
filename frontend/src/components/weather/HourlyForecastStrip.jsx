@@ -1,8 +1,9 @@
 import { Droplets } from 'lucide-react';
 import { Surface } from '../ui';
 import { WeatherIcon } from './WeatherIcon.jsx';
+import { formatTemp } from '../../lib/units.js';
 
-export function HourlyForecastStrip({ hourly, isSample = false }) {
+export function HourlyForecastStrip({ hourly, isSample = false, unit = 'C' }) {
   if (!hourly || hourly.length === 0) return null;
 
   return (
@@ -10,7 +11,7 @@ export function HourlyForecastStrip({ hourly, isSample = false }) {
       as="section"
       padding="md"
       className="weather-section-card"
-      aria-label="Next 12 hours illustrative forecast"
+      aria-label="Next 12 hours forecast"
     >
       <div className="weather-section-card__header">
         <h4 className="weather-section-card__title">Next 12 Hours</h4>
@@ -29,7 +30,9 @@ export function HourlyForecastStrip({ hourly, isSample = false }) {
             <span className="hourly-strip__icon" aria-hidden="true">
               <WeatherIcon code={item.conditionCode} size={17} />
             </span>
-            <span className="hourly-strip__temp">{item.tempC}°</span>
+            <span className="hourly-strip__temp">
+              {formatTemp(item.tempC, unit, false)}
+            </span>
             {typeof item.rainChancePercent === 'number' ? (
               <span
                 className={`hourly-strip__rain ${
